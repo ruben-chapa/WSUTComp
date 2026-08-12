@@ -130,6 +130,7 @@ function ScoreFlag(Controller Scorer)
 
     CTFGame(Level.Game).GameEvent("flag_returned", ""$TeamNum, Scorer.PlayerReplicationInfo);
     BroadcastLocalizedMessage( class'CTFMessage', 1, Scorer.PlayerReplicationInfo, None, Team );
+    if (uPRI != None) uPRI.FlagReturns++;
 
     if (Dist > 1024)
     {
