@@ -175,6 +175,8 @@ function ScoreKill(Controller Killer, Controller Killed)
               {
                   uPRI.RealKills++;
                   uPRI.CurrentSpree++;
+                  if (Killed.Pawn != None && Killed.Pawn.Physics == PHYS_Falling)
+                      uPRI.MidAirs++;
                   if (uPRI.CurrentSpree > uPRI.MaxSpree) uPRI.MaxSpree = uPRI.CurrentSpree;
                   
                   if (Level.TimeSeconds - uPRI.LastKillTime <= 4.0)

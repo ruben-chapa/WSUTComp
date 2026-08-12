@@ -571,7 +571,7 @@ simulated function DrawPlayerInformation(Canvas C, PlayerReplicationInfo PRI, fl
 
     statsArray[statsArray.Length] = stat4;
     statsArray[3].name = "Returns";
-    statsArray[3].value = string(tPRI.FlagReturns);
+    statsArray[3].value = string(uPRI.FlagReturns);
 
     statsArray[statsArray.Length] = stat5;
     statsArray[4].name = "Flag Kills";
@@ -635,7 +635,7 @@ simulated function DrawPlayerInformation(Canvas C, PlayerReplicationInfo PRI, fl
     statsArray[3].value = string(uPRI.FlagKills);
     statsArray[statsArray.Length] = stat5;
     statsArray[4].name = "Returns";
-    statsArray[4].value = string(tPRI.FlagReturns);
+    statsArray[4].value = string(uPRI.FlagReturns);
     statsArray[statsArray.Length] = stat6;
     statsArray[5].name = "Seals";
     statsArray[5].value = string(uPRI.Seals);
@@ -663,7 +663,7 @@ simulated function DrawPlayerInformation(Canvas C, PlayerReplicationInfo PRI, fl
   C.Font = GetFontWithSize(FONT_PLAYER_STAT);
   C.StrLen("Max MultiKill", maxNameWidth, maxNameHeight);
   C.Font = GetFontWithSize(FONT_PLAYER_STAT_NUM);
-  C.StrLen("00/00 (0.00)", maxValueWidth, maxValueHeight);
+  C.StrLen("000/000 (0.00)", maxValueWidth, maxValueHeight);
   colWidth[2] = (maxNameWidth / screenScale) + (maxValueWidth / screenScale) + 10.0;
 
   totalStatsWidth = 0;
@@ -683,7 +683,7 @@ simulated function DrawPlayerInformation(Canvas C, PlayerReplicationInfo PRI, fl
   // Total drawn width is screenScaled
   totalStatsWidth *= statScale;
   
-  statX = baseX + boxWidth - totalStatsWidth - 10;
+  statX = baseX + boxWidth - totalStatsWidth - 20;
   availableNameSpace = statX - playerNameX - 10;
   nameScale = 1.0;
   if (playerNameWidth > availableNameSpace && availableNameSpace > 0)

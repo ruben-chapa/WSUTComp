@@ -62,6 +62,7 @@ var int totaldamageg;
 // CTF stats
 var int FlagGrabs;
 var int FlagCaps;
+var int FlagReturns;
 var int FlagPickups;
 var int FlagKills;
 var int FlagSaves; // Returned the flag at the last second
